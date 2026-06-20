@@ -34,6 +34,11 @@ class ViewController: UIViewController {
         setupTableView()
         reloadPhotos()
     }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        reloadPhotos()
+    }
 
     //MARK: - Setup
     private func setupNavigationBar() {
