@@ -19,9 +19,11 @@ final class PhotoFileStorage {
         guard let contents = try? fileManager.contentsOfDirectory(atPath: documentsURL.path) else {
             return []
         }
-        return contents
-            .filter{$0.lowercased().hasSuffix(".jpg") }
-            .sorted()
+        let jpgs = contents.filter{$0.lowercased().hasSuffix(".jpg") }
+        return SettingsService.shared.isAscending
+        ? jpgs.sorted()
+        : jpgs.sorted(by: >)
+    
     }
     
     func image(named name: String) -> UIImage? {
